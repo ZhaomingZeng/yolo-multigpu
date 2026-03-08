@@ -1,0 +1,26 @@
+# YOLOv8 Multi-GPU Training Pipeline
+# Install: pip install -r requirements.txt
+
+# Core
+ultralytics>=8.1.0
+torch>=2.1.0
+torchvision>=0.16.0
+
+# Config & utilities
+pyyaml>=6.0
+numpy>=1.24.0
+opencv-python>=4.8.0
+pillow>=10.0.0
+matplotlib>=3.7.0
+
+# Logging & visualization
+tensorboard>=2.14.0
+
+# Optional: Weights & Biases
+# wandb>=0.16.0
+
+# Optional: Export formats
+# onnx>=1.14.0
+# onnxruntime>=1.16.0
+# coremltools>=7.0      # macOS only
+# openvino-dev>=2023.2  # Intel OpenVINO

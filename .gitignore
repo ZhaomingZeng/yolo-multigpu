@@ -1,0 +1,34 @@
+# Training outputs
+runs/
+
+# Dataset (download separately)
+data/coco128/
+data/*.zip
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Weights (too large for git)
+*.pt
+*.onnx
+*.engine
+*.mlmodel
+*.tflite
+
+# SLURM logs
+runs/slurm_logs/
+
+# W&B
+wandb/

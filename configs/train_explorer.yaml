@@ -1,0 +1,61 @@
+# Explorer HPC Training Config — Multi-GPU DDP
+# Purpose: Full-scale training on Northeastern's Explorer cluster.
+#
+# Usage: sbatch slurm/train_multigpu.sbatch
+#   (which calls: python scripts/train.py --config configs/train_explorer.yaml)
+#
+# Notes:
+#   - Ultralytics handles DDP internally when device is a list.
+#   - Total effective batch = batch_size (split across GPUs automatically).
+#   - Data should be staged to /scratch for fast I/O.
+
+# --- Model ---
+model: yolov8m.pt           # medium model for full training (or yolov8l.pt / yolov8x.pt)
+
+# --- Data ---
+# Override the data path to point to /scratch for fast I/O.
+# You'll need to update $USER or set it in the sbatch script.
+data: configs/data.yaml
+
+# --- Training ---
+epochs: 100                  # full training
+batch: 128                   # total batch across all GPUs
+imgsz: 640                   # standard input size
+device:                      # list of GPU IDs — set dynamically in train.py
+  - 0
+  - 1
+  - 2
+  - 3
+workers: 8                   # dataloader workers per GPU
+
+# --- Output ---
+project: runs/explorer       # output directory
+name: train
+exist_ok: false
+
+# --- Hyperparameters ---
+lr0: 0.01
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+
+# --- Augmentation (full augmentation for real training) ---
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 0.0
+translate: 0.1
+scale: 0.5
+fliplr: 0.5
+mosaic: 1.0
+mixup: 0.1
+copy_paste: 0.1
+
+# --- Logging ---
+verbose: true
+
+# --- Optional: Weights & Biases ---
+# Uncomment to enable W&B logging (requires `pip install wandb` + `wandb login`)
+# wandb: true

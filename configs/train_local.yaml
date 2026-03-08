@@ -1,0 +1,42 @@
+# Local Training Config — MacBook M5 (MPS)
+# Purpose: Quick debugging and iteration on a small dataset subset.
+#
+# Usage: python scripts/train.py --config configs/train_local.yaml
+
+# --- Model ---
+model: yolov8n.pt          # nano model for fast local iteration
+
+# --- Data ---
+data: configs/data.yaml     # dataset config
+
+# --- Training ---
+epochs: 5                   # few epochs for debugging
+batch: 8                    # small batch for 32GB unified memory
+imgsz: 640                  # standard YOLO input size
+device: mps                 # Apple Silicon GPU
+
+# --- Output ---
+project: /Users/zhaomingzeng/Desktop/yolo-multigpu/runs/local
+name: train                 # run name (auto-increments: train, train2, ...)
+exist_ok: false             # don't overwrite previous runs
+
+# --- Hyperparameters (defaults are fine for debugging) ---
+lr0: 0.01                   # initial learning rate
+lrf: 0.01                   # final learning rate (fraction of lr0)
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+
+# --- Augmentation (lighter for fast local runs) ---
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 0.0
+translate: 0.1
+scale: 0.5
+fliplr: 0.5
+mosaic: 1.0
+
+# --- Logging ---
+verbose: true
