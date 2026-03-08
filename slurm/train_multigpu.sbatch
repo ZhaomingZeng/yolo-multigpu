@@ -33,8 +33,8 @@ echo "Start Time:   $(date)"
 echo "============================================"
 
 # Load modules
-module load anaconda3/2023.09
-module load cuda/12.1
+module load anaconda3/2024.06
+module load cuda/12.1.1
 
 # Activate conda environment
 source activate yolov8
@@ -77,7 +77,8 @@ echo "============================================"
 python scripts/train.py \
     --config configs/train_explorer.yaml \
     --data coco128.yaml \
-    --project /work/$USER/yolo-multigpu/runs/explorer
+    --project /home/$USER/yolo-multigpu/runs/explorer
+
 # =============================================================================
 # Post-Training
 # =============================================================================

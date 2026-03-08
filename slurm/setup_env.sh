@@ -20,8 +20,8 @@ echo "============================================"
 
 # Load modules (adjust versions based on what's available on Explorer)
 # Run `module avail` to see available versions
-module load anaconda3/2023.09
-module load cuda/12.1
+module load anaconda3/2024.06
+module load cuda/12.1.1
 
 echo "[1/4] Creating conda environment..."
 conda create -n $ENV_NAME python=3.10 -y
