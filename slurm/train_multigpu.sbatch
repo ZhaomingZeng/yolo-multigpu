@@ -10,12 +10,12 @@
 #SBATCH --job-name=yolov8-multigpu
 #SBATCH --output=runs/slurm_logs/%j_%x.out
 #SBATCH --error=runs/slurm_logs/%j_%x.err
-#SBATCH --time=12:00:00               # Max walltime (adjust as needed)
+#SBATCH --time=04:00:00               # Max walltime (adjust as needed)
 #SBATCH --partition=gpu                # GPU partition (check: sinfo -p gpu)
 #SBATCH --nodes=1                      # Single node (Ultralytics DDP is single-node)
 #SBATCH --ntasks-per-node=1            # 1 task — Ultralytics spawns DDP processes itself
 #SBATCH --cpus-per-task=32             # CPU cores for data loading
-#SBATCH --gres=gpu:4                   # Number of GPUs (adjust: 2, 4, etc.)
+#SBATCH --gres=gpu:1                   # Number of GPUs (adjust: 2, 4, etc.)
 #SBATCH --mem=128G                     # Memory (adjust based on dataset size)
 #SBATCH --mail-type=BEGIN,END,FAIL     # Email notifications
 #SBATCH --mail-user=zeng.zhao@northeastern.edu  # UPDATE with your email
@@ -37,7 +37,7 @@ module load anaconda3/2024.06
 module load cuda/12.1.1
 
 # Activate conda environment
-source activate yolov8
+conda activate yolo-multigpu
 
 # Verify GPU visibility
 echo ""

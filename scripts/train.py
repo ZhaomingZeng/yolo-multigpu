@@ -199,8 +199,9 @@ def main():
     print("\n" + "=" * 60)
     print("Training Complete!")
     print("=" * 60)
-    print(f"  Best weights: {Path(config.get('project', 'runs')) / config.get('name', 'train') / 'weights' / 'best.pt'}")
-    print(f"  Results CSV:  {Path(config.get('project', 'runs')) / config.get('name', 'train') / 'results.csv'}")
+    save_dir = Path(results.save_dir)
+    print(f"  Best weights: {save_dir / 'weights' / 'best.pt'}")
+    print(f"  Results CSV:  {save_dir / 'results.csv'}")
     print("=" * 60)
 
     return results
